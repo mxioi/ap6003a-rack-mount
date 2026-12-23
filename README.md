@@ -1,5 +1,7 @@
 # AP6003A rear rack mount
 
+[Open the 3D viewer](https://pdu.mxioi.uk/)
+
 Two brackets that hold an APC AP6003A PDU upright on the rear rail of a 19-inch rack, one at each end. They use standard rack holes and need no drilling in the PDU.
 
 The web viewer in `docs/` shows the kit in a rack. You can spin it, take it apart step by step, and tap a part to see its name.
@@ -31,7 +33,7 @@ python -m http.server -d docs   # then open http://localhost:8000
 
 ## Put the viewer on GitHub Pages
 
-In the repository, go to Settings > Pages. Choose "Deploy from a branch", then `main` and `/docs`. On a free GitHub account, the repository has to be public first.
+In the repository, go to Settings > Pages. Choose "Deploy from a branch", then `main` and either `/ (root)` or `/docs`. From the root, `index.html` sends visitors on to `docs/`. On a free GitHub account, the repository has to be public first.
 
 ## What is measured and what is estimated
 
