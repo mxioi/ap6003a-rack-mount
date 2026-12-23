@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP6003A rear rack mount</title>
+<meta name="claude:search" content="Interactive 3D viewer of a mount that holds an APC AP6003A PDU upright on the rear rail of a 19-inch rack. Spin the model, take it apart step by step with a slider or animation, and tap parts for their names. An exploded assembly view in light or dark.">
+<meta name="description" content="3D view of two brackets that hold an APC AP6003A PDU upright on a rear rack rail.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23d9773f' d='M3 1h10v4H3zM3 11h10v4H3z'/%3E%3Cpath fill='%23767c85' d='M5 5h6v6H5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+<script type="module" src="viewer.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<header>
+  <h1>AP6003A rear rack mount</h1>
+  <p>Drag to spin, pinch or scroll to zoom, tap for names.</p>
+</header>
+<nav id="views" aria-label="Views">
+  <button data-view="rack">Whole rack</button>
+  <button data-view="kit" aria-pressed="true">PDU</button>
+  <button data-view="top">Top end</button>
+  <button data-view="bottom">Bottom end</button>
+</nav>
+<div id="tag" role="status" hidden></div>
+<section id="panel" aria-label="Assembly">
+  <div id="caption">
+    <p id="count">Loading the model…</p>
+    <h2 id="title"></h2>
+    <p id="text"></p>
+  </div>
+  <input id="scrub" type="range" min="0" max="1" step="0.001" value="1" aria-label="Assembly progress" disabled>
+  <div id="controls">
+    <button id="back" disabled>Back</button>
+    <button id="play" class="main" disabled>Take apart</button>
+    <button id="next" disabled>Next</button>
+  </div>
+  <div id="toggles">
+    <label><input type="checkbox" id="show-rack" checked> Rack</label>
+    <label><input type="checkbox" id="show-gear" checked> Equipment</label>
+    <label><input type="checkbox" id="spin"> Auto-spin</label>
+  </div>
+</section>
+</body>
+</html>
