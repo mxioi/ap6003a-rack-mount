@@ -31,6 +31,10 @@ python -m http.server -d docs   # then open http://localhost:8000
 
 `build.py` doesn't rebuild the 3MF. After a size change, slice the new STL files in its place.
 
+## Folded steel version
+
+A draft for a sheet metal shop is in [`metal/`](metal/), with its own drawing, test print and safety note.
+
 ## Put the viewer on GitHub Pages
 
 In the repository, go to Settings > Pages. Choose "Deploy from a branch", then `main` and either `/ (root)` or `/docs`. From the root, `index.html` sends visitors on to `docs/`. On a free GitHub account, the repository has to be public first.
