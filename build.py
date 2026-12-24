@@ -2,8 +2,8 @@
 
     python build.py
 
-docs/models/  STL meshes and scene.json, read by the viewer in docs/
-print/        STL (laid flat, ready to slice) and STEP of the two brackets, and the PDU
+docs/models/  STL meshes and scene.json, read by the viewer in docs/. It shows the folded steel brackets.
+print/        STL (laid flat, ready to slice) and STEP of the first, printed brackets, and the PDU
 """
 
 import json
@@ -13,6 +13,8 @@ import cadquery as cq
 
 from cad import parts
 from cad.params import *
+from metal import sheet
+from metal.params import COAT, REAR, SHIFT, T  # this SHIFT replaces the printed version's
 
 ROOT = Path(__file__).parent
 MODELS = ROOT / "docs" / "models"
@@ -23,12 +25,12 @@ ORANGE, SLATE, STEEL, BRIGHT = "#d9773f", "#4a4f57", "#9aa1a9", "#d5d9dd"
 # The order things go together. Each part below names the step it moves in.
 STEPS = [
     ("Fit the cage nuts", "Clip four M6 cage nuts into the rear rail, from inside the rack. Skip this if your rail has threaded holes."),
-    ("Offer up the lower bracket", "Hold it flat against the rail, with its cup facing up."),
-    ("Screw it to the rail", "Two M6 screws go through the slots into the cage nuts. Push the bracket down as you tighten them."),
-    ("Lower the PDU in", "It drops into the cup and rests on the ledge. No screws go into the PDU itself."),
-    ("Slide the upper bracket on", "The same shape, mirrored. It caps the top of the PDU and leaves the power inlet open."),
+    ("Offer up the lower bracket", "Hold it flat against the rail, with its tray facing up."),
+    ("Screw it to the rail", "Two M6 screws, each with an 18 mm washer, go through the slots into the cage nuts. Push the bracket down as you tighten them."),
+    ("Lower the PDU in", "It drops into the tray and rests on the shelf, behind the short front wall. No screws go into the PDU itself."),
+    ("Slide the upper bracket on", "The same shape, mirrored. It caps the top of the PDU, with an opening for the power inlet."),
     ("Squeeze and tighten", "Press the upper bracket down onto the PDU, then tighten its two screws. The slots give 3 mm of travel each way."),
-    ("Plug in the power lead", "The lead goes in through the open end. Shown with a typical straight C19 plug."),
+    ("Plug in the power lead", "The lead goes in through the opening. Shown with a typical straight C19 plug."),
 ]
 
 
@@ -36,16 +38,19 @@ def scene():
     """Where each mesh goes. `path` lists offsets from taken apart to in place."""
     centre = -HOLE_COLUMNS / 2
     top = RACK_BOTTOM
+    back = REAR - COAT  # the PDU rests against the lips behind it
     items = [
-        dict(name="Lower bracket", mesh="lower-bracket", color=ORANGE, at=[0, 0, PDU_BOTTOM], step=1, path=[[0, -190, -70], [0, 0, 0]]),
-        dict(name="APC AP6003A PDU", mesh="pdu", color=SLATE, at=[SHIFT, -STANDOFF, PDU_BOTTOM], step=3, path=[[0, -190, 60], [0, 0, 60], [0, 0, 0]]),
-        dict(name="Upper bracket", mesh="upper-bracket", color=ORANGE, at=[0, 0, PDU_TOP], step=4, path=[[0, -190, 130], [0, 0, 70], [0, 0, 0]]),
-        dict(name="Power lead (C19)", mesh="power-plug", color="#2f3338", at=[SHIFT, -STANDOFF - PDU_DEPTH / 2, PDU_TOP + 2], step=6, path=[[0, -190, 230], [0, 0, 160], [0, 0, 0]]),
+        dict(name="Lower bracket", mesh="lower-bracket", color=ORANGE, at=[0, 0, PDU_BOTTOM - COAT], step=1, path=[[0, -190, -70], [0, 0, 0]]),
+        dict(name="APC AP6003A PDU", mesh="pdu", color=SLATE, at=[SHIFT, back, PDU_BOTTOM], step=3, path=[[0, -190, 60], [0, 0, 60], [0, 0, 0]]),
+        dict(name="Upper bracket", mesh="upper-bracket", color=ORANGE, at=[0, 0, PDU_TOP + COAT], step=4, path=[[0, -190, 130], [0, 0, 70], [0, 0, 0]]),
+        dict(name="Power lead (C19)", mesh="power-plug", color="#2f3338", at=[SHIFT, back - PDU_DEPTH / 2, PDU_TOP + 2], step=6, path=[[0, -190, 230], [0, 0, 160], [0, 0, 0]]),
     ]
     for i, z in enumerate(SCREW_HEIGHTS):
         low = i < 2
         apart = [0, -290, -70 if low else 130]
-        items.append(dict(name="M6 x 30 rack screw", mesh="screw", color=BRIGHT, at=[0, -parts.BACK, z], step=2 if low else 5, path=[apart, [0, -45, 0], [0, 0, 0]], turns=4))
+        fixing = dict(color=BRIGHT, step=2 if low else 5, path=[apart, [0, -45, 0], [0, 0, 0]], turns=4)
+        items.append(dict(name="M6 x 16 rack screw", mesh="screw", at=[0, -T - parts.WASHER, z], **fixing))
+        items.append(dict(name="M6 washer, 18 mm wide", mesh="washer", at=[0, -T, z], **fixing))
         items.append(dict(name="M6 cage nut", mesh="cage-nut", color=BRIGHT, at=[0, 0, z], step=0, path=[[0, 70, 0], [0, 0, 0]]))
 
     def rack(name, mesh, at, color=STEEL, mirror=None, group="rack"):
@@ -78,10 +83,11 @@ def main():
     MODELS.mkdir(parents=True, exist_ok=True)
     PRINT.mkdir(exist_ok=True)
     solids = {
-        "lower-bracket": parts.bracket(),
-        "upper-bracket": parts.upper_bracket(),
+        "lower-bracket": sheet.lower(),
+        "upper-bracket": sheet.upper(),
         "pdu": parts.pdu(),
-        "screw": parts.rack_screw(),
+        "screw": parts.rack_screw(16),
+        "washer": parts.washer(),
         "cage-nut": parts.cage_nut(),
         "power-plug": parts.power_plug(),
         "rail": parts.rail(),
@@ -91,9 +97,9 @@ def main():
     for name, solid in solids.items():
         cq.exporters.export(solid, str(MODELS / f"{name}.stl"), tolerance=0.05, angularTolerance=0.2)
         print("built", name)
-    for name in ("lower-bracket", "upper-bracket"):
-        cq.exporters.export(flat(solids[name]), str(PRINT / f"{name}.stl"), tolerance=0.02, angularTolerance=0.1)
-        cq.exporters.export(solids[name], str(PRINT / f"{name}.step"))
+    for name, solid in (("lower-bracket", parts.bracket()), ("upper-bracket", parts.upper_bracket())):
+        cq.exporters.export(flat(solid), str(PRINT / f"{name}.stl"), tolerance=0.02, angularTolerance=0.1)
+        cq.exporters.export(solid, str(PRINT / f"{name}.step"))
     cq.exporters.export(solids["pdu"], str(PRINT / "ap6003a-pdu.step"))
     (MODELS / "scene.json").write_text(json.dumps(scene(), indent=1) + "\n")
 

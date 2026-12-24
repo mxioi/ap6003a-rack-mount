@@ -4,36 +4,39 @@
 
 Two brackets that hold an APC AP6003A PDU upright on the rear rail of a 19-inch rack, one at each end. They use standard rack holes and need no drilling in the PDU.
 
-The web viewer in `docs/` shows the kit in a rack. You can spin it, take it apart step by step, and tap a part to see its name.
+The current design is **folded 2 mm steel, and it is a draft**. A thicker printed version was fit tested on a rack first: the holes lined up and the PDU fitted. The folded shape has not been fit tested, load tested or checked by a fabricator yet, so please don't order from these files.
 
-## Print the prototype
+The web viewer in `docs/` shows the folded kit in a rack. You can spin it, take it apart step by step, and tap a part to see its name.
 
-Open `print/both-brackets-pla.3mf` in Bambu Studio. It holds both brackets, laid out to fit an A1 mini.
+## Where things are
 
-- PLA, 4 walls, 20% infill, 0.2 mm layers
-- Supports on (only the front lips need them)
-- Backs flat on the plate
+| Folder | What is in it |
+|---|---|
+| [`metal/`](metal/) | Folded steel brackets: drawing, STEP and DXF files, test print, strength figures and safety note |
+| `print/` | The first, thicker printed version |
+| `docs/` | The web viewer |
 
-The STL and STEP files in `print/` are for other slicers and CAD programs.
+## Print a fit test
 
-**The PLA version is only a fit test.** Keep the PDU unplugged from the mains, and don't leave it installed. PLA burns, and softens at about 55–60 °C.
+For the folded shape, print `metal/print/both-folded-test.stl` with the settings in [`metal/README.md`](metal/README.md#print-the-fit-test).
+
+For the first printed version, open `print/both-brackets-pla.3mf` in Bambu Studio and set these by hand: PLA, 4 walls, 20% infill, 0.2 mm layers, supports on, backs flat on the plate. The STL and STEP files beside it are for other programs.
+
+**A PLA print is only a fit test.** Keep the PDU unplugged from the mains, and don't leave it installed. PLA burns, and softens at about 55–60 °C.
 
 ## Change the design
 
-Every size is in `cad/params.py`. After a change:
+The PDU, the rack and the printed version are sized in `cad/params.py`, and the steel brackets in `metal/params.py`. After a change:
 
 ```sh
 pip install -r requirements.txt
 python build.py            # rebuilds docs/models and print
+python build_metal.py      # rebuilds metal/shop and metal/print
 python -m pytest           # checks that the parts still fit
 python -m http.server -d docs   # then open http://localhost:8000
 ```
 
 `build.py` doesn't rebuild the 3MF. After a size change, slice the new STL files in its place.
-
-## Folded steel version
-
-A draft for a sheet metal shop is in [`metal/`](metal/), with its own drawing, test print and safety note.
 
 ## Put the viewer on GitHub Pages
 

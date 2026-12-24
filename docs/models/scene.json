@@ -6,19 +6,19 @@
   },
   {
    "title": "Offer up the lower bracket",
-   "text": "Hold it flat against the rail, with its cup facing up."
+   "text": "Hold it flat against the rail, with its tray facing up."
   },
   {
    "title": "Screw it to the rail",
-   "text": "Two M6 screws go through the slots into the cage nuts. Push the bracket down as you tighten them."
+   "text": "Two M6 screws, each with an 18 mm washer, go through the slots into the cage nuts. Push the bracket down as you tighten them."
   },
   {
    "title": "Lower the PDU in",
-   "text": "It drops into the cup and rests on the ledge. No screws go into the PDU itself."
+   "text": "It drops into the tray and rests on the shelf, behind the short front wall. No screws go into the PDU itself."
   },
   {
    "title": "Slide the upper bracket on",
-   "text": "The same shape, mirrored. It caps the top of the PDU and leaves the power inlet open."
+   "text": "The same shape, mirrored. It caps the top of the PDU, with an opening for the power inlet."
   },
   {
    "title": "Squeeze and tighten",
@@ -26,7 +26,7 @@
   },
   {
    "title": "Plug in the power lead",
-   "text": "The lead goes in through the open end. Shown with a typical straight C19 plug."
+   "text": "The lead goes in through the opening. Shown with a typical straight C19 plug."
   }
  ],
  "items": [
@@ -37,7 +37,7 @@
    "at": [
     0,
     0,
-    130.615
+    130.535
    ],
    "step": 1,
    "path": [
@@ -58,8 +58,8 @@
    "mesh": "pdu",
    "color": "#4a4f57",
    "at": [
-    20.0,
-    -12.0,
+    16.0,
+    -11.48,
     130.615
    ],
    "step": 3,
@@ -88,7 +88,7 @@
    "at": [
     0,
     0,
-    653.615
+    653.695
    ],
    "step": 4,
    "path": [
@@ -114,8 +114,8 @@
    "mesh": "power-plug",
    "color": "#2f3338",
    "at": [
-    20.0,
-    -35.5,
+    16.0,
+    -34.980000000000004,
     655.615
    ],
    "step": 6,
@@ -138,14 +138,43 @@
    ]
   },
   {
-   "name": "M6 x 30 rack screw",
+   "name": "M6 x 16 rack screw",
    "mesh": "screw",
-   "color": "#d5d9dd",
    "at": [
     0,
-    -11.5,
+    -3.6,
     66.67500000000001
    ],
+   "color": "#d5d9dd",
+   "step": 2,
+   "path": [
+    [
+     0,
+     -290,
+     -70
+    ],
+    [
+     0,
+     -45,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "turns": 4
+  },
+  {
+   "name": "M6 washer, 18 mm wide",
+   "mesh": "washer",
+   "at": [
+    0,
+    -2.0,
+    66.67500000000001
+   ],
+   "color": "#d5d9dd",
    "step": 2,
    "path": [
     [
@@ -190,14 +219,43 @@
    ]
   },
   {
-   "name": "M6 x 30 rack screw",
+   "name": "M6 x 16 rack screw",
    "mesh": "screw",
-   "color": "#d5d9dd",
    "at": [
     0,
-    -11.5,
+    -3.6,
     111.12500000000001
    ],
+   "color": "#d5d9dd",
+   "step": 2,
+   "path": [
+    [
+     0,
+     -290,
+     -70
+    ],
+    [
+     0,
+     -45,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "turns": 4
+  },
+  {
+   "name": "M6 washer, 18 mm wide",
+   "mesh": "washer",
+   "at": [
+    0,
+    -2.0,
+    111.12500000000001
+   ],
+   "color": "#d5d9dd",
    "step": 2,
    "path": [
     [
@@ -242,14 +300,43 @@
    ]
   },
   {
-   "name": "M6 x 30 rack screw",
+   "name": "M6 x 16 rack screw",
    "mesh": "screw",
-   "color": "#d5d9dd",
    "at": [
     0,
-    -11.5,
+    -3.6,
     673.105
    ],
+   "color": "#d5d9dd",
+   "step": 5,
+   "path": [
+    [
+     0,
+     -290,
+     130
+    ],
+    [
+     0,
+     -45,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "turns": 4
+  },
+  {
+   "name": "M6 washer, 18 mm wide",
+   "mesh": "washer",
+   "at": [
+    0,
+    -2.0,
+    673.105
+   ],
+   "color": "#d5d9dd",
    "step": 5,
    "path": [
     [
@@ -294,14 +381,43 @@
    ]
   },
   {
-   "name": "M6 x 30 rack screw",
+   "name": "M6 x 16 rack screw",
    "mesh": "screw",
-   "color": "#d5d9dd",
    "at": [
     0,
-    -11.5,
+    -3.6,
     717.5550000000001
    ],
+   "color": "#d5d9dd",
+   "step": 5,
+   "path": [
+    [
+     0,
+     -290,
+     130
+    ],
+    [
+     0,
+     -45,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "turns": 4
+  },
+  {
+   "name": "M6 washer, 18 mm wide",
+   "mesh": "washer",
+   "at": [
+    0,
+    -2.0,
+    717.5550000000001
+   ],
+   "color": "#d5d9dd",
    "step": 5,
    "path": [
     [
@@ -539,7 +655,7 @@
   }
  ],
  "focus": [
-  20.0,
+  16.0,
   -30,
   392.115
  ],

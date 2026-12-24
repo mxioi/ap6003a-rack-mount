@@ -9,6 +9,7 @@ OUT_W = IN_W + WALL
 BACK = STANDOFF - GAP
 FRONT = STANDOFF + PDU_DEPTH + GAP
 NOSE = FRONT + LIP
+WASHER = 1.6  # thickness of an M6 penny washer
 
 
 def _xz(y, points, depth):
@@ -113,13 +114,18 @@ def pdu():
     return body.union(screw)
 
 
-def rack_screw():
-    """M6 x 30. The head's underside is at Y = 0 and the shank points into the rack."""
-    shank = cq.Workplane("XZ").circle(2.95).extrude(-30)
+def rack_screw(length=30):
+    """M6. The head's underside is at Y = 0 and the shank points into the rack."""
+    shank = cq.Workplane("XZ").circle(2.95).extrude(-length)
     head = cq.Workplane("XZ").circle(6).extrude(4).faces("<Y").edges().fillet(1.5)
     cross = cq.Workplane("XZ", origin=(0, -4, 0)).rect(6, 1.4).extrude(-2.2)
     cross = cross.union(cq.Workplane("XZ", origin=(0, -4, 0)).rect(1.4, 6).extrude(-2.2))
     return shank.union(head).cut(cross)
+
+
+def washer():
+    """M6 penny washer. Its far side is at Y = 0 and it grows towards the screw's head."""
+    return cq.Workplane("XZ").circle(9).circle(3.2).extrude(WASHER)
 
 
 def cage_nut():

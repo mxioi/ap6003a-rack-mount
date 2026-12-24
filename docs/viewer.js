@@ -66,7 +66,7 @@ async function load() {
 
   for (const item of data.items) {
     const { geometry, edges } = shapes[item.mesh];
-    const metal = item.group === 'rack' || item.group === 'rail' || /screw|nut/.test(item.mesh);
+    const metal = item.group === 'rack' || item.group === 'rail' || /screw|nut|washer/.test(item.mesh);
     const material = new THREE.MeshStandardMaterial({ color: item.color, roughness: metal ? 0.42 : 0.62, metalness: metal ? 0.55 : 0.05, flatShading: true });
     const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = mesh.receiveShadow = true;
@@ -116,11 +116,11 @@ function caption() {
   const apart = progress < 0.001;
   let count = 'Assembled';
   let title = 'The PDU on its rear rail';
-  let text = 'Two brackets hold it top and bottom, with four M6 screws into standard rack holes.';
+  let text = 'Two brackets hold it top and bottom, with four M6 screws and wide washers into standard rack holes.';
   if (apart) {
     count = 'Taken apart';
     title = 'Everything in the kit';
-    text = 'Two mirrored brackets, four screws and four cage nuts. The PDU needs no drilling.';
+    text = 'Two mirrored brackets, each folded from one piece of 2 mm steel, with four screws, washers and cage nuts. The PDU needs no drilling.';
   } else if (!done) {
     const step = Math.ceil(progress - 0.001);
     count = `Step ${step} of ${last}`;
